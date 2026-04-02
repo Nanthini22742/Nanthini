@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber VIP | Customer Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="header-wrapper">
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.png" alt="Uber Logo" class="main-logo">
+        </div>
+        <h1 class="main-title">UBER <span class="highlight">VIP</span></h1>
+        <div class="underline"></div>
+    </div>
+
+    <div class="form-container neon-border-cyan">
+        <h3 class="section-label">Customer Registration</h3>
+        <form action="/add" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="mobile" placeholder="Mobile Number" required>
+            <input type="number" name="amount" placeholder="Fare Amount" required>
+            <input type="text" name="location" placeholder="Destination" required>
+            <button type="submit" class="btn-add">Confirm Booking</button>
+        </form>
+    </div>
+
+    <div class="table-container neon-border-purple">
+        <h3 class="section-label" style="color: #bd00ff;">Active Bookings</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Contact</th>
+                    <th>Amount ($)</th>
+                    <th>Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in customers %}
+                <tr>
+                    <form action="/update" method="POST" style="display: contents;">
+                        <td class="id-col">#{{ row[0] }}</td>
+                        <td><input type="text" name="name" value="{{ row[1] }}" class="table-input"></td>
+                        <td><input type="text" name="mobile" value="{{ row[2] }}" class="table-input"></td>
+                        <td><input type="number" name="amount" value="{{ row[3] }}" class="table-input amount-text"></td>
+                        <td><input type="text" name="location" value="{{ row[4] }}" class="table-input"></td>
+                        
+                        <input type="hidden" name="id" value="{{ row[0] }}">
+
+                        <td>
+                            <div class="action-buttons">
+                                <button type="submit" class="btn-update">Update</button>
+                                <a href="/delete/{{ row[0] }}" class="btn-delete" onclick="return confirm('Remove this customer?')">Remove</a>
+                            </div>
+                        </td>
+                    </form>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

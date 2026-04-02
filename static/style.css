@@ -1,0 +1,228 @@
+/* --- Base Styling --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-image: url("https://cdn.grapesjs.com/workspaces/cmlg40aul5ovmg8fwnysh8w4m/assets/293d81f6-7eab-459c-b238-ee9a680fd008__car.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.9) 100%);
+    top: 0; left: 0; z-index: -1;
+}
+
+/* --- Centered Header & Logo --- */
+.header-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+.logo-container {
+    width: 90px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #00c6ff;
+    box-shadow: 0 0 20px rgba(0, 198, 255, 0.5);
+    margin-bottom: 15px;
+    transition: 0.6s ease-in-out;
+}
+
+.logo-container:hover {
+    transform: rotate(360deg) scale(1.1);
+    border-color: #bd00ff;
+    box-shadow: 0 0 30px #bd00ff;
+}
+
+.main-logo {
+    width: 55px;
+    filter: brightness(0) invert(1); /* Turns black logo to white */
+}
+
+.main-title {
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 10px;
+    margin: 0;
+    text-shadow: 0 0 15px rgba(0, 198, 255, 0.7);
+}
+
+.highlight {
+    background: linear-gradient(to right, #00c6ff, #bd00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.underline {
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #00c6ff, #bd00ff, transparent);
+    margin-top: 10px;
+    border-radius: 10px;
+    animation: pulse 2.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { width: 120px; opacity: 0.5; }
+    to { width: 280px; opacity: 1; }
+}
+
+/* --- Containers --- */
+.form-container, .table-container {
+    margin: 25px auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 1100px;
+    background: rgba(20, 20, 20, 0.75);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.neon-border-cyan { border-top: 5px solid #00c6ff; }
+.neon-border-purple { border-top: 5px solid #bd00ff; }
+
+.section-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #00c6ff;
+}
+
+/* --- Forms & Buttons --- */
+.form-container form {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+input {
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    width: 200px;
+    color: #333;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+input:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00c6ff;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-add {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    padding: 14px 35px;
+    border-radius: 8px;
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 198, 255, 0.4);
+}
+
+/* --- Table Styles --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+th {
+    color: #aaa;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 15px;
+}
+
+tr {
+    background: rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+}
+
+.table-input {
+    background: transparent;
+    color: white;
+    text-align: center;
+    width: 90%;
+    padding: 5px;
+}
+
+.id-col { color: #777; font-weight: bold; }
+.amount-text { color: #00ff88; font-weight: bold; }
+
+/* Action buttons inside table */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-update {
+    background: #bd00ff;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.btn-delete {
+    background: rgba(255, 77, 77, 0.1);
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    padding: 5px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.btn-delete:hover {
+    background: #ff4d4d;
+    color: white;
+}
